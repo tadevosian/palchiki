@@ -12,6 +12,6 @@ for p in sorted((root / "img").glob("*.png")):
     if p.stem in used:
         imgs[p.stem] = "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode()
 out = src.replace("/*IMAGES*/{}", json.dumps(imgs, separators=(",", ":")))
-for dst in (root.parent / "app" / "index.html", root.parent / "palchiki.html"):  # app/ = the site; palchiki.html = single file to send
+for dst in (root.parent / "docs" / "index.html", root.parent / "palchiki.html"):  # docs/ = the site (GitHub Pages); palchiki.html = single file to send
     dst.write_text(out, encoding="utf-8")
     print(f"{len(imgs)} images, {dst.stat().st_size/1e6:.1f} MB -> {dst}")
