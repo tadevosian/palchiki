@@ -42,13 +42,14 @@ button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 .logo span:nth-child(6n+5){color:#8a5cf0} .logo span:nth-child(6n){color:#f0773a}
 .snd{width:52px;height:52px;border-radius:50%;background:var(--paper);font-size:26px;box-shadow:0 4px 0 var(--soft)}
 .tiles{flex:1;display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:12px;min-height:0}
-.tile{position:relative;border-radius:28px;background:var(--c);box-shadow:0 6px 0 rgba(59,47,99,.18), inset 0 -8px 0 rgba(0,0,0,.06);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .12s;min-height:0;overflow:hidden}
+.tile{position:relative;border-radius:28px;background:var(--c);background:linear-gradient(155deg,rgba(255,255,255,.76),rgba(255,255,255,.4)),var(--c);box-shadow:0 4px 0 rgba(59,47,99,.12);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .12s;min-height:0;overflow:hidden}
 .tile:last-child:nth-child(odd){grid-column:span 2}
 .tile:active{transform:translateY(5px) scale(.97)}
-.tile .ic{display:flex;align-items:center;--s:clamp(52px,14vmin,84px);animation:bob 3s ease-in-out infinite;animation-delay:var(--d)}
+.tile .ic{display:flex;align-items:center;--s:clamp(42px,min(23vmin,13vh),112px);animation:bob 3s ease-in-out infinite;animation-delay:var(--d)}
+.tile .ic:has(img:nth-child(2)){--s:clamp(38px,min(19vmin,12vh),96px)}
 .tile .ic .sil{filter:brightness(0);opacity:.5;margin-left:-14px}
-.tile .lb{font-size:clamp(17px,4.6vmin,24px);font-weight:900;color:var(--paper);text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.tile .lb{font-size:clamp(17px,4.6vmin,24px);font-weight:850;color:var(--ink)}
 .tile .nums{gap:2px;font-size:clamp(40px,11vmin,64px);font-weight:900;line-height:1;height:var(--s)}
 .tile .nums b{display:inline-block;width:1.05em;height:1.05em;border-radius:24%;background:var(--paper);display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 .tile .nums b:nth-child(1){color:var(--coral);transform:rotate(-8deg)} .tile .nums b:nth-child(2){color:#2f95e8;transform:translateY(-6px)} .tile .nums b:nth-child(3){color:#22b07d;transform:rotate(8deg)}
@@ -60,6 +61,7 @@ button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 .home{--p:0;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
   background:conic-gradient(var(--coral) calc(var(--p)*360deg), var(--paper) 0);box-shadow:0 4px 0 var(--soft)}
 .home span{width:46px;height:46px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:26px}
+.home .pic{--s:34px}
 .stars{background:var(--paper);border-radius:30px;padding:8px 16px;font-size:22px;font-weight:900;box-shadow:0 4px 0 var(--soft);font-variant-numeric:tabular-nums}
 .stars.bump{animation:bump .5s}
 .stage{flex:1;position:relative;min-height:0}
@@ -103,11 +105,10 @@ button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 .task{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:5;background:var(--paper);border-radius:30px;padding:8px 18px 8px 10px;display:flex;align-items:center;gap:10px;font-size:clamp(18px,5vmin,24px);font-weight:900;box-shadow:0 4px 0 var(--soft);white-space:nowrap;pointer-events:none}
 .task i{width:30px;height:36px;border-radius:50% 50% 47% 47% / 56% 56% 44% 44%;background:var(--tc);display:block}
 .task.flash{animation:bump .6s}
-.balloon{position:absolute;top:100%;width:clamp(74px,22vmin,124px);aspect-ratio:5/6;border-radius:50% 50% 47% 47% / 56% 56% 44% 44%;
-  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.85) 0 5%,rgba(255,255,255,.25) 11%,rgba(255,255,255,0) 22%),radial-gradient(circle at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.22) 100%),var(--bc);
+.balloon{position:absolute;top:100%;width:clamp(84px,25vmin,138px);aspect-ratio:1;
   animation:rise var(--dur) linear forwards;touch-action:none}
-.balloon::before{content:"";position:absolute;left:50%;top:97%;transform:translateX(-50%);border:8px solid transparent;border-top:0;border-bottom-color:var(--bc)}
-.balloon::after{content:"";position:absolute;left:50%;top:104%;width:2px;height:70%;background:rgba(59,47,99,.35)}
+.balloon .pic{width:100%;height:100%;position:relative;z-index:1}
+.balloon::after{content:"";position:absolute;left:50%;top:94%;width:2px;height:42%;background:rgba(59,47,99,.35)}
 .balloon.gone{scale:1.6;opacity:0;transition:scale .18s ease-out,opacity .18s ease-out;pointer-events:none}
 .balloon.no{scale:.9;transition:scale .15s}
 .word{position:absolute;transform:translate(-50%,-50%);font-size:clamp(24px,7vmin,38px);font-weight:900;color:var(--wc);-webkit-text-stroke:2px var(--paper);paint-order:stroke;pointer-events:none;animation:floatup 1.1s ease-out forwards;white-space:nowrap}
@@ -206,7 +207,7 @@ button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 
 <section id="game" class="screen" hidden>
   <header class="gtop">
-    <button id="home" class="home" aria-label="Подержите, чтобы выйти в меню"><span>🏠</span></button>
+    <button id="home" class="home" aria-label="Подержите, чтобы выйти в меню"><span data-pics="house"></span></button>
     <div id="stars" class="stars">⭐ 0</div>
   </header>
   <div id="stage" class="stage"></div>
@@ -215,6 +216,7 @@ button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 <script>
 const IMG = /*IMAGES*/{};
 </script>
+<script src="voice.js"></script>
 <script>
 (function(){
 const KID = 'Агата';
@@ -230,7 +232,7 @@ const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls)
 const mid = n => { const r = n.getBoundingClientRect(); return [r.left + r.width/2, r.top + r.height/2]; };
 const restart = n => { n.classList.remove('wiggle','chomp','shake','jump'); void n.offsetWidth; };
 
-/* ---------- picture catalogue (3D pictures: Microsoft Fluent Emoji, MIT licence) ---------- */
+/* ---------- picture catalogue ---------- */
 const N = {
   red_apple:'яблоко', banana:'банан', pear:'груша', grapes:'виноград', strawberry:'клубника', tangerine:'мандарин', watermelon:'арбуз',
   peach:'персик', cherries:'вишня', lemon:'лимон', kiwi_fruit:'киви', pineapple:'ананас',
@@ -253,21 +255,28 @@ const N = {
   key:'ключ', sauropod:'динозавр', guitar:'гитара', scissors:'ножницы', teapot:'чайник', house:'домик', deciduous_tree:'дерево',
   star:'звёздочка', crescent_moon:'месяц', umbrella:'зонтик', basket:'корзинка', artist_palette:'краски', magnifying_glass_tilted_left:'лупа'
 };
-function pic(k, cls){ const i = new Image(); i.src = IMG[k] || ''; i.alt = N[k] || ''; i.draggable = false; i.className = 'pic' + (cls ? ' ' + cls : ''); return i; }
+function pic(k, cls){
+  const i = new Image();
+  i.src = IMG[k] || 'img/' + k + '.webp';
+  i.alt = N[k] || '';
+  i.draggable = false;
+  i.className = 'pic' + (cls ? ' ' + cls : '');
+  return i;
+}
 function piece(k){ const s = el('span', 'it'); s.append(pic(k)); s.dataset.k = k; return s; }
 
 const CATS = {
-  fruit:  {name:'Фрукты',    all:'Здесь все — фрукты',        c:'#ffe0d9', items:['red_apple','banana','pear','grapes','strawberry','tangerine','watermelon','peach','cherries','lemon','kiwi_fruit','pineapple']},
-  veg:    {name:'Овощи',     all:'Здесь все — овощи',         c:'#def5cf', items:['carrot','tomato','cucumber','ear_of_corn','broccoli','potato','eggplant','bell_pepper','onion','garlic']},
-  farm:   {name:'Ферма',     all:'Здесь все живут на ферме',  c:'#fff0c4', items:['dog','cat','cow','pig','horse','ewe','rooster','chicken','rabbit','goat','duck']},
-  forest: {name:'Лес',       all:'Здесь все живут в лесу',    c:'#d9f0d2', items:['bear','fox','wolf','hedgehog','chipmunk','owl']},
-  zoo:    {name:'Зоопарк',   all:'Здесь все из зоопарка',     c:'#ffe6c7', items:['lion','tiger','elephant','giraffe','monkey','zebra','panda','koala']},
-  sea:    {name:'Море',      all:'Здесь все живут в море',    c:'#cfe9ff', items:['fish','tropical_fish','octopus','spouting_whale','crab','dolphin','spiral_shell','shark','turtle','seal']},
-  sky:    {name:'Небо',      all:'Здесь все летают в небе',   c:'#efe6ff', items:['bird','butterfly','airplane','honeybee','helicopter','cloud','eagle','lady_beetle']},
-  cars:   {name:'Транспорт', all:'Здесь всё — транспорт',     c:'#dbeaff', items:['automobile','bus','locomotive','bicycle','tractor','fire_engine','taxi','ambulance','police_car','sailboat']},
-  food:   {name:'Еда',       all:'Здесь всё — еда',           c:'#fff1d1', items:['bread','cheese_wedge','cookie','soft_ice_cream','pizza','egg','glass_of_milk','honey_pot']},
-  toys:   {name:'Игрушки',   all:'Здесь всё — игрушки',       c:'#ffe1f0', items:['teddy_bear','soccer_ball','kite','balloon','yoyo','sauropod','guitar']},
-  clothes:{name:'Одежда',    all:'Здесь всё — одежда',        c:'#e5f0ff', items:['tshirt','dress','socks','gloves','billed_cap','running_shoe']},
+  fruit:  {name:'Фрукты',    all:'На остальных картинках — фрукты',        c:'#ffe0d9', items:['red_apple','banana','pear','grapes','strawberry','tangerine','watermelon','peach','cherries','lemon','kiwi_fruit','pineapple']},
+  veg:    {name:'Овощи',     all:'На остальных картинках — овощи',         c:'#def5cf', items:['carrot','tomato','cucumber','ear_of_corn','broccoli','potato','eggplant','bell_pepper','onion','garlic']},
+  farm:   {name:'Ферма',     all:'Остальные животные живут на ферме',  c:'#fff0c4', items:['dog','cat','cow','pig','horse','ewe','rooster','chicken','rabbit','goat','duck']},
+  forest: {name:'Лес',       all:'Остальные животные живут в лесу',    c:'#d9f0d2', items:['bear','fox','wolf','hedgehog','chipmunk','owl']},
+  zoo:    {name:'Зоопарк',   all:'Остальных животных можно увидеть в зоопарке',     c:'#ffe6c7', items:['lion','tiger','elephant','giraffe','monkey','zebra','panda','koala']},
+  sea:    {name:'Море',      all:'Остальные обитают в море',    c:'#cfe9ff', items:['fish','tropical_fish','octopus','spouting_whale','crab','dolphin','spiral_shell','shark','turtle','seal']},
+  sky:    {name:'Небо',      all:'Всё остальное можно увидеть в небе',   c:'#efe6ff', items:['bird','butterfly','airplane','honeybee','helicopter','cloud','eagle','lady_beetle']},
+  cars:   {name:'Транспорт', all:'На остальных картинках — транспорт',     c:'#dbeaff', items:['automobile','bus','locomotive','bicycle','tractor','fire_engine','taxi','ambulance','police_car','sailboat']},
+  food:   {name:'Еда',       all:'На остальных картинках — еда',           c:'#fff1d1', items:['bread','cheese_wedge','cookie','soft_ice_cream','pizza','egg','glass_of_milk','honey_pot']},
+  toys:   {name:'Игрушки',   all:'На остальных картинках — игрушки',       c:'#ffe1f0', items:['teddy_bear','soccer_ball','kite','balloon','yoyo','sauropod','guitar']},
+  clothes:{name:'Одежда',    all:'На остальных картинках — одежда',        c:'#e5f0ff', items:['tshirt','dress','socks','gloves','billed_cap','running_shoe']},
 };
 const C = CATS;
 
@@ -305,22 +314,72 @@ const sfx = {
   whoosh:() => noise(.4, .2),
 };
 
-let ruVoice = null;
-function loadVoices(){
-  try {
-    const vs = speechSynthesis.getVoices();
-    ruVoice = vs.find(v => /^ru/i.test(v.lang) && /milena|милена/i.test(v.name)) || vs.find(v => /^ru/i.test(v.lang)) || null;
-  } catch(e){}
+// Keep only the latest feedback while the current clip finishes.
+let speechQueue = [], speaking = false, voiceSource = null, voiceSession = 0;
+function stopSpeech(){
+  voiceSession++;
+  speechQueue = [];
+  speaking = false;
+  if (voiceSource) {
+    voiceSource.onended = null;
+    voiceSource.stop();
+    voiceSource = null;
+  }
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
 }
-if ('speechSynthesis' in window) { loadVoices(); try { speechSynthesis.onvoiceschanged = loadVoices; } catch(e){} }
-function say(text){
-  if (!soundOn || !('speechSynthesis' in window)) return;
-  try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ru-RU'; if (ruVoice) u.voice = ruVoice; u.rate = .88; u.pitch = 1.15;
+
+async function playSpeech(){
+  if (speaking || !soundOn || !speechQueue.length) return;
+  speaking = true;
+  const session = voiceSession;
+  const line = speechQueue.shift();
+  const finish = () => {
+    if (session !== voiceSession) return;
+    voiceSource = null;
+    speaking = false;
+    playSpeech();
+  };
+  const context = actx();
+  const clip = typeof RECORDINGS !== 'undefined' && (RECORDINGS[line] || RECORDINGS[line.replace(/\.$/, '')]);
+  if (clip && context) {
+    try {
+      const bytes = Uint8Array.from(atob(clip), ch => ch.charCodeAt(0));
+      const buffer = await context.decodeAudioData(bytes.buffer);
+      if (session !== voiceSession) return;
+      const source = context.createBufferSource();
+      source.buffer = buffer;
+      source.connect(context.destination);
+      source.onended = finish;
+      voiceSource = source;
+      source.start();
+      return;
+    } catch (error) {
+      if (session !== voiceSession) return;
+    }
+  }
+  // Fallback for a newly added phrase or an unavailable MP3 decoder.
+  if ('speechSynthesis' in window) {
+    const u = new SpeechSynthesisUtterance(line);
+    u.lang = 'ru-RU';
+    u.rate = .92;
+    u.onend = u.onerror = finish;
     speechSynthesis.speak(u);
-  } catch(e){}
+  } else finish();
+}
+function say(text){
+  if (!soundOn || !text) return;
+  speechQueue = (text.match(/[^.!?]+[.!?]?/g) || []).map(line => line.trim()).filter(Boolean);
+  playSpeech();
+}
+
+// Leave the answer on screen until its explanation has finished.
+function nextRound(next, delay){
+  const deadline = performance.now() + delay + 6500;
+  function advance(){
+    if (speaking && performance.now() < deadline) later(advance, 90);
+    else next();
+  }
+  later(advance, delay);
 }
 
 /* task prompt: said at the start, repeated if the child has not touched the screen for a while */
@@ -329,7 +388,7 @@ document.addEventListener('pointerdown', () => { lastTouch = performance.now(); 
 function ask(text, delay=0){ promptText = text; later(() => { say(text); lastPrompt = performance.now(); }, delay); }
 (function remindLoop(){
   const now = performance.now();
-  if (!game.hidden && promptText && now - lastTouch > 12000 && now - lastPrompt > 12000) { say(promptText); lastPrompt = now; }
+  if (!game.hidden && !speaking && promptText && now - lastTouch > 12000 && now - lastPrompt > 12000) { say(promptText); lastPrompt = now; }
   setTimeout(remindLoop, 1000);
 })();
 
@@ -358,19 +417,26 @@ function win(text){
 function draggable(node, onDrop){
   node.classList.add('drag');
   node.addEventListener('pointerdown', e => {
-    if (node.dataset.locked) return;
+    if (node.dataset.locked || node.classList.contains('lifted')) return;
     e.preventDefault(); actx();
     try { node.setPointerCapture(e.pointerId); } catch(_){}
-    const sx = e.clientX, sy = e.clientY;
+    // A child can catch a piece midway through its return after a wrong drop.
+    const [startX, startY] = mid(node);
+    const grabX = startX - e.clientX, grabY = startY - e.clientY;
     node.style.transition = 'none'; node.classList.add('lifted'); sfx.pick();
-    node.style.transform = 'scale(1.15)';
-    const move = ev => { if (ev.pointerId !== e.pointerId) return; node.style.transform = `translate(${ev.clientX-sx}px,${ev.clientY-sy}px) scale(1.15)`; };
+    node.style.transform = 'none';
+    const [baseX, baseY] = mid(node);
+    const move = ev => {
+      if (ev.pointerId !== e.pointerId) return;
+      const dx = ev.clientX + grabX - baseX, dy = ev.clientY + grabY - baseY;
+      node.style.transform = `translate(${dx}px,${dy}px) scale(1.15)`;
+    };
+    move(e);
     const up = ev => {
       if (ev.pointerId !== e.pointerId) return;
       node.removeEventListener('pointermove', move); node.removeEventListener('pointerup', up); node.removeEventListener('pointercancel', up);
       node.classList.remove('lifted');
-      const [cx, cy] = mid(node);
-      const ok = ev.type === 'pointerup' && onDrop(node, cx, cy);
+      const ok = ev.type === 'pointerup' && onDrop(node, ev.clientX + grabX, ev.clientY + grabY);
       if (!ok) { node.style.transition = ''; node.style.transform = ''; }
     };
     node.addEventListener('pointermove', move); node.addEventListener('pointerup', up); node.addEventListener('pointercancel', up);
@@ -420,16 +486,16 @@ GAMES.sort = () => {
           settle(n); home._in.append(n); sfx.drop(); say(N[k]);
           home.classList.add('glow'); setTimeout(() => home.classList.remove('glow'), 250);
           burst(x, y, ['✨','⭐'], 6, 60);
-          if (--left === 0) { later(() => win(), 700); round++; later(next, 2600); }
+          if (--left === 0) { later(() => win(), 700); round++; nextRound(next, 2600); }
           return true;
         }
         const wrong = zs.find(z => z !== home && over(z, x, y, 0));
-        if (wrong) { sfx.nope(); restart(wrong); wrong.classList.add('wiggle'); say(`${N[k]} — не сюда. Попробуй ещё!`); }
+        if (wrong) { sfx.nope(); restart(wrong); wrong.classList.add('wiggle'); say(`${N[k]}. Попробуй другую корзинку!`); }
         return false;
       });
     });
     wrap.append(tray, zones); stage.append(wrap);
-    if (round > 0) ask(keys.length === 3 ? `${KID}, теперь три корзинки! Разложи картинки.` : `${KID}, разложи: ${keys.map(k => C[k].name.toLowerCase()).join(' и ')}.`, 200);
+    if (round > 0) ask(keys.length === 3 ? `${KID}, теперь три корзинки! Разложи картинки.` : `${KID}, разложи картинки по корзинкам!`, 200);
   }
   ask(`${KID}, разложи картинки по корзинкам!`);
   next();
@@ -456,10 +522,10 @@ GAMES.odd = () => {
           busy = true; card.classList.add('ok');
           [...grid.children].forEach(x => { if (x !== card) x.classList.add('fade'); });
           const [x, y] = mid(card); burst(x, y, ['✨','⭐'], 10, 80);
-          win(`Правильно! ${C[a].all}, а ${N[odd]} — нет.`);
-          round++; later(next, 3600);
+          win(`Правильно! ${N[odd]}. ${C[a].all}.`);
+          round++; nextRound(next, 3600);
         } else {
-          sfx.nope(); restart(card); card.classList.add('wiggle'); say(`Это ${N[k]}. Посмотри ещё!`);
+          sfx.nope(); restart(card); card.classList.add('wiggle'); say(`${N[k]}. Посмотри ещё!`);
         }
       });
       grid.append(card);
@@ -500,7 +566,7 @@ GAMES.shadow = () => {
           settle(nd); nd.style.visibility = 'hidden';
           box.classList.add('ok'); sfx.drop(); say(N[k]);
           const [bx, by] = mid(box); burst(bx, by, ['✨','⭐'], 8, 70);
-          if (--left === 0) { later(() => win(), 600); round++; later(next, 2600); }
+          if (--left === 0) { later(() => win(), 600); round++; nextRound(next, 2600); }
           return true;
         }
         const wrong = [...opts.children].find(b => b !== box && !b.classList.contains('ok') && over(b, x, y, 0));
@@ -557,7 +623,7 @@ GAMES.feed = () => {
           burst(tx, ty - 40, ['💖','💕','❤️'], 10, 110);
           if (--left === 0) {
             later(() => win(two ? `Ням-ням! Все сыты! ${KID}, умница!` : `Ням-ням! Спасибо, ${KID}!`), 450);
-            round++; later(next, 2800);
+            round++; nextRound(next, 2800);
           } else say('Ням-ням! Теперь покорми ' + boxes.find(b => !b._fed)._c.acc + '!');
           return true;
         }
@@ -566,7 +632,7 @@ GAMES.feed = () => {
       });
     });
     wrap.append(row, fr); stage.append(wrap);
-    const t = two ? `${KID}, покорми ${cs[0].acc} и ${cs[1].acc}!` : `${KID}, ${cs[0].who.toLowerCase()} хочет ${cs[0].what}. Покорми!`;
+    const t = two ? `${KID}, здесь два зверька. Покорми обоих!` : `${KID}, ${cs[0].who.toLowerCase()} хочет ${cs[0].what}. Покорми!`;
     ask(t, round === 0 ? 0 : 200);
   }
   next();
@@ -606,7 +672,7 @@ GAMES.says = () => {
         if (v === goal) {
           done = true; b.classList.add('ok'); [...grid.children].forEach(x => { if (x !== b && x.classList.contains('cbtn')) x.classList.add('fade'); });
           win(`Правильно! ${v.who[0].toUpperCase() + v.who.slice(1)} говорит: ${v.snd}!`);
-          round++; later(next, 3200);
+          round++; nextRound(next, 3200);
         } else {
           sfx.tap(); say(`Это ${v.who}. ${v.who[0].toUpperCase() + v.who.slice(1)} говорит: ${v.snd}. А кто говорит ${goal.snd}?`);
         }
@@ -631,7 +697,7 @@ GAMES.numbers = () => {
   let round = 0;
   const digitBtn = n => { const b = el('button', 'digit', String(n)); b.style.setProperty('--dc', DIGIT_COLORS[n]); b.setAttribute('aria-label', WORDS[n]); return b; };
   const options = (n, k, max) => { const s = new Set([n]); while (s.size < k) { const d = 1 + Math.floor(Math.random()*max); s.add(d); } return [...s].sort((a,b) => a-b); };
-  const done = (text) => { win(text); round++; later(next, 3000); };
+  const done = (text) => { win(text); round++; nextRound(next, 3000); };
 
   function countRound(max, nOpts){
     const n = 1 + Math.floor(Math.random()*max), k = rnd(COUNTABLE);
@@ -714,14 +780,15 @@ GAMES.numbers = () => {
 };
 
 /* 7. Pop the balloons: first any colour, then only the named colour */
-const COLORS = [['#ff4d55','красный','красные'],['#ffcc22','жёлтый','жёлтые'],['#39c46c','зелёный','зелёные'],['#2f9bff','синий','синие'],['#ff8c2a','оранжевый','оранжевые'],['#a070ff','фиолетовый','фиолетовые']];
+const COLORS = [['#ff4d55','красный','красные','balloon_red'],['#ffcc22','жёлтый','жёлтые','balloon_yellow'],['#39c46c','зелёный','зелёные','balloon_green'],['#2f9bff','синий','синие','balloon_blue'],['#ff8c2a','оранжевый','оранжевые','balloon_orange'],['#a070ff','фиолетовый','фиолетовые','balloon_purple']];
 GAMES.balloons = () => {
   const sky = el('div', 'sky'); stage.append(sky);
   const task = el('div', 'task'); task.hidden = true; sky.append(task);
   let pops = 0, target = null, good = 0, lastHint = 0;
+  let changingTarget = false;
   function newTarget(){
     let t; do { t = rnd(COLORS); } while (t === target);
-    target = t; good = 0;
+    target = t; good = 0; changingTarget = false;
     task.innerHTML = `<i style="--tc:${t[0]}"></i>Только ${t[2]}!`; task.hidden = false;
     restart(task); task.classList.remove('flash'); void task.offsetWidth; task.classList.add('flash');
     ask(`${KID}, лопай только ${t[2]} шарики!`);
@@ -730,14 +797,18 @@ GAMES.balloons = () => {
     if (sky.querySelectorAll('.balloon').length < 8) {
       const col = target && Math.random() < .45 ? target : rnd(COLORS), [c, name] = col, b = el('div', 'balloon');
       const h = sky.clientHeight;
-      b.style.setProperty('--bc', c);
+      const balloonPic = pic(col[3]);
+      balloonPic.alt = name + ' шарик';
+      b.append(balloonPic);
       b.style.setProperty('--dur', (7.5 + Math.random()*4) + 's');
       b.style.setProperty('--rise', -(h + 260) + 'px');
       b.style.setProperty('--sw', (Math.random()*40 - 20) + 'px');
       b.style.left = (4 + Math.random()*68) + '%';
       b.addEventListener('animationend', () => b.remove());
       b.addEventListener('pointerdown', e => {
-        e.preventDefault(); if (b.classList.contains('gone')) return; actx();
+        e.preventDefault();
+        if (changingTarget || b.classList.contains('gone')) return;
+        actx();
         if (target && col !== target) {
           sfx.nope(); b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 160);
           const now = performance.now();
@@ -751,9 +822,13 @@ GAMES.balloons = () => {
         burst(x, y, ['●','✦','●'], 10, 70);
         const w = el('div', 'word', name); w.style.left = (x - sr.left) + 'px'; w.style.top = (y - sr.top) + 'px'; w.style.setProperty('--wc', c);
         sky.append(w); setTimeout(() => w.remove(), 1150);
-        pops++;
-        if (!target && pops >= 6) { addStar(); sfx.win(); later(newTarget, 700); }
-        else if (target && ++good >= 5) { later(() => { win(); later(newTarget, 1800); }, 300); }
+        if (!target && ++pops === 6) {
+          changingTarget = true;
+          addStar(); sfx.win(); later(newTarget, 700);
+        } else if (target && ++good === 5) {
+          changingTarget = true;
+          later(() => { win(); nextRound(newTarget, 1800); }, 300);
+        }
       });
       sky.append(b);
     }
@@ -826,6 +901,7 @@ document.querySelectorAll('[data-pics]').forEach(s => s.dataset.pics.split(' ').
 
 let wake = null;
 function openGame(name){
+  stopSpeech();
   gen++; actx(); stage.innerHTML = ''; promptText = ''; lastTouch = performance.now();
   menu.hidden = true; game.hidden = false;
   try { navigator.wakeLock && navigator.wakeLock.request('screen').then(w => wake = w).catch(() => {}); } catch(e){}
@@ -833,7 +909,7 @@ function openGame(name){
 }
 function showMenu(){
   gen++; stage.innerHTML = ''; promptText = '';
-  try { speechSynthesis.cancel(); } catch(e){}
+  stopSpeech();
   try { wake && wake.release(); } catch(e){} wake = null;
   game.hidden = true; menu.hidden = false;
 }
@@ -845,7 +921,7 @@ paintSnd();
 snd.addEventListener('click', () => {
   soundOn = !soundOn; paintSnd();
   try { localStorage.setItem('palchiki-sound', soundOn ? 'on' : 'off'); } catch(e){}
-  if (soundOn) { actx(); sfx.tap(); say(`Привет, ${KID}!`); } else { try { speechSynthesis.cancel(); } catch(e){} }
+  if (soundOn) { actx(); sfx.tap(); say(`Привет, ${KID}!`); } else stopSpeech();
 });
 
 /* hold the house to leave, so random toddler taps don't exit */

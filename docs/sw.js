@@ -1,6 +1,6 @@
 // Keeps the game on the phone so it opens without internet.
 // Bump VERSION after every change so the phone picks up the new game.
-const VERSION = 'palchiki-v1';
+const VERSION = 'palchiki-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
